@@ -1,4 +1,10 @@
-Upgrading version may be exercised as step-by-step updating individual dependencies.
+Minimum `Carthage` version required to install the SDK: **v0.35**
+
+Minimum XCode version required to build SDK from source: **11.4.1**
+
+Minimum iOS version required: **10.0**
+
+Upgrading version may be exercised as step-by-step updating individual dependencies changes.
 
 ## Upgrading Turf from v0.3.0 to v0.5.0
 
@@ -26,4 +32,9 @@ Other changes:
 
 ## Upgrading MapboxNavigation from v0.40.0 to v1.0.00
 
-<being appended>
+Entities renamed or replaced:
+* Removed `NavigationMapViewDelegate.navigationMapView(_:routeStyleLayerWithIdentifier:source:)`, `NavigationMapViewDelegate.navigationMapView(_:routeCasingStyleLayerWithIdentifier:source:)` in favor of four new delegate methods to customize the route styling.
+* Removed the `NavigationViewControllerDelegate.navigationViewController(_:imageFor:)` and `NavigationViewControllerDelegate.navigationViewController(_:viewFor:)` methods in favor of `MGLMapViewDelegate.mapView(_:imageFor:)` and `MGLMapViewDelegate.mapView(_:viewFor:)`, respectively.
+
+Other changes:
+* Updated `FeedbackType` enum to reflect new top level feedback categories and introduced new `FeedbackSubTypes` to support a more granular feedback mechanism.
