@@ -1,16 +1,18 @@
-Minimum `Carthage` version required to install the SDK: **v0.35**
+Mapbox Navigation SDK for iOS v1.0.0 is the first major version of this SDK since the project started in 2016. To upgrade, follow [the installation instructions](https://github.com/mapbox/mapbox-navigation-ios/#installing-the-latest-stable-release). Note the new installation steps, including creating a secret Mapbox access token and adding it to a .netrc file.
 
-Minimum XCode version required to build SDK from source: **11.4.1**
+v1.0.0 includes numerous changes to the public API of the MapboxNavigation and MapboxCoreNavigation frameworks as well as their dependencies. The migration guide below is divided by framework so that you can upgrade different portions of your application at different times.
 
-Minimum iOS version required: **10.0**
+## System requirements
 
-Upgrading version may be exercised as step-by-step updating individual dependencies changes.
+* Minimum Carthage version required to install the SDK (if using Carthage): **0.35**
+* Minimum Xcode version required to build the SDK: **11.4.1**
+* Minimum iOS deployment target: **10.0**
 
 ## Upgrading Turf from v0.3.0 to v0.5.0
 
-* `CoordinateBounds` class was replaced by `Turf.BoundingBox`.
-* `Polyline` is replaced with `Turf.LineString`.
-* Review existing `Polyline.closestCoordinate(to:` and other `LineString.IndexedCoordinate` usage as it's `.distance` property now reflects it's description. Previously, `Polyline.closestCoordinate(to:` showed distance between provided coordinate and the closest `Polyline` point. Now, it shows distance from `Polyline`'s first point, as stated in the doc.
+* `CoordinateBounds` class was replaced by `BoundingBox`.
+* `Polyline` is replaced with `LineString`.
+* Review existing `Polyline.closestCoordinate(to:)` and other `LineString.IndexedCoordinate` usage as its `.distance` property now reflects it's description. Previously, `Polyline.closestCoordinate(to:)` showed distance between provided coordinate and the closest `Polyline` point. Now, it shows distance from `Polyline`'s first point, as stated in the doc.
 
 ## Upgrading MapboxDirections from v0.31.0 to v0.33.0
 
@@ -30,9 +32,9 @@ Other changes:
 * The `RouteCompletionHandler` and `MatchCompletionHandler` closures’ `error` argument is now a `DirectionsError` instead of an `NSError`. Update callbacks accordingly.
 * Classes such as `Route`, `Match`, and `RouteStep` conform to the Codable protocol. If you had you own implementation - remove it.
 
-## Upgrading MapboxNavigation from v0.40.0 to v1.0.00
+## Upgrading MapboxNavigation from v0.40.0 to v1.0.0
 
-Entities renamed or replaced:
+Symbols renamed or replaced:
 * Removed `NavigationMapViewDelegate.navigationMapView(_:routeStyleLayerWithIdentifier:source:)`, `NavigationMapViewDelegate.navigationMapView(_:routeCasingStyleLayerWithIdentifier:source:)` in favor of four new delegate methods to customize the route styling.
 * Removed the `NavigationViewControllerDelegate.navigationViewController(_:imageFor:)` and `NavigationViewControllerDelegate.navigationViewController(_:viewFor:)` methods in favor of `MGLMapViewDelegate.mapView(_:imageFor:)` and `MGLMapViewDelegate.mapView(_:viewFor:)`, respectively.
 * Deprecated `NavigationMapView.showRoutes(_:, legIndex:)` and `NavigationMapView.showWaypoints(_:, legIndex:)` methods. Use `NavigationMapView.show(_:, legIndex:)` and `NavigationMapView.showWaypoints(on:, legIndex:)` instead.
