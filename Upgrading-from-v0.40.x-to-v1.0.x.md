@@ -42,10 +42,16 @@ Symbols renamed or replaced:
 * Deprecated `NavigationMapView.showRoutes(_:, legIndex:)` and `NavigationMapView.showWaypoints(_:legIndex:)` methods. Use `NavigationMapView.show(_:, legIndex:)` and `NavigationMapView.showWaypoints(on:legIndex:)` instead.
 * Replaced `RouteVoiceController` and `MapboxVoiceController` with `MultiplexedSpeechSynthesizer`. `MultiplexedSpeechSynthesizer` coordinates multiple cascading speech synthesizers. By default, the controller still tries to speak instructions via the Mapbox Voice API (`MapboxSpeechSynthesizer`) before falling back to VoiceOver (`SystemSpeechSynthesizer`), but you can also provide your own speech synthesizer that conforms to the `SpeechSynthesizing` protocol.
 * Deprecated `NavigationDirectionsCompletionHandler`, `OfflineRoutingError`, `UnpackProgressHandler`, `UnpackCompletionHandler`, `OfflineRouteCompletionHandler`, and `NavigationDirections`. Use `Directions` instead of `NavigationDirections` to calculate a route.
+* Reorganized `FeedbackType` cases:
+   * Removed `FeedbackType.accident`, `FeedbackType.hazard`, `FeedbackType.reportTraffic`, and `FeedbackType.mapIssue`.
+   * Renamed `FeedbackType.roadClosed` and `FeedbackType.notAllowed` to `FeedbackType.roadClosure(subtype:)` and `FeedbackType.illegalRoute(subtype:)`, respectively.
+   * Renamed `FeedbackType.routingError` to `FeedbackType.routeQuality(subtype:)`.
+   * Renamed `FeedbackType.confusingInstruction` to `FeedbackType.confusingAudio(subtype:)`.
+   * `FeedbackType.missingRoad` is now represented as `FeedbackType.routeQuality(subtype:)` with a subtype of `RouteQualitySubtype.routeIncludedMissingRoads`.
+   * `FeedbackType.missingExit` is now represented as `FeedbackType.incorrectVisual(subtype:)` with a subtype of `IncorrectVisualSubtype.exitInfoIncorrect`.
 
 Other changes:
 * The `MGLStyle.navigationDayStyleURL` and `MGLStyle.navigationNightStyleURL` properties contain URLs to the Mapbox Navigation Day and Night v5 styles, both of which show traffic congestion lines on all roads by default. The traffic congestion layer is appropriate for a preview map; to tailor the style to turn-by-turn navigation, set `MGLMapView.showsTraffic` to `false`.
-* Added a `FeedbackSubtypeViewController` subclass of  `FeedbackViewController` for optionally soliciting the more detailed  `FeedbackSubType` items from the user. The presentation of the `FeedbackSubtypeViewController` is enabled through the new `detailedFeedbackEnabled` property of  `FeedbackViewController`.
 * Any classes, methods, or properties that were deprecated in v0.40.0 are no longer available. See your project’s build errors for details about replacements.
 
 If you have any questions, please [contact Mapbox’s support team](https://www.mapbox.com/contact/support/).
