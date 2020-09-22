@@ -1,6 +1,6 @@
 Mapbox Navigation SDK for iOS v1.0.0 is the first major version of this SDK since the project started in 2016. To upgrade, follow [the installation instructions](https://github.com/mapbox/mapbox-navigation-ios/#installing-the-latest-stable-release). Note the new installation steps, including creating a secret Mapbox access token and adding it to a .netrc file.
 
-v1.0.0 includes numerous changes to the public API of the MapboxNavigation and MapboxCoreNavigation frameworks as well as their dependencies. The migration guide below is divided by framework so that you can upgrade different portions of your application at different times.
+Version 1.0.0 includes [numerous important changes](https://docs.mapbox.com/ios/api/navigation/1.0.0/#changes-in-version-1-0-0) to the public APIs of the MapboxNavigation and MapboxCoreNavigation frameworks as well as their dependencies. There are several backwards-incompatible changes to be aware of as you upgrade, which are discussed below and divided by framework so that you can upgrade different portions of your application at different times.
 
 ## System requirements
 
@@ -41,3 +41,6 @@ Symbols renamed or replaced:
 
 Other changes:
 * Updated `FeedbackType` enum to reflect new top level feedback categories and introduced new `FeedbackSubTypes` to support a more granular feedback mechanism.
+* Any classes, methods, or properties that were deprecated in v0.40.0 are no longer available. See your project’s build errors for details about replacements.
+
+If you have any questions, please [contact Mapbox’s support team](https://www.mapbox.com/contact/support/).
