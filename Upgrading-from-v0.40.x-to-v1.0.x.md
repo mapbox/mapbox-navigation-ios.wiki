@@ -40,10 +40,12 @@ Symbols renamed or replaced:
 * Removed `NavigationMapViewDelegate.navigationMapView(_:routeStyleLayerWithIdentifier:source:)`, `NavigationMapViewDelegate.navigationMapView(_:routeCasingStyleLayerWithIdentifier:source:)` in favor of four new delegate methods to customize the route styling.
 * Removed the `NavigationViewControllerDelegate.navigationViewController(_:imageFor:)` and `NavigationViewControllerDelegate.navigationViewController(_:viewFor:)` methods in favor of `MGLMapViewDelegate.mapView(_:imageFor:)` and `MGLMapViewDelegate.mapView(_:viewFor:)`, respectively.
 * Deprecated `NavigationMapView.showRoutes(_:, legIndex:)` and `NavigationMapView.showWaypoints(_:legIndex:)` methods. Use `NavigationMapView.show(_:, legIndex:)` and `NavigationMapView.showWaypoints(on:legIndex:)` instead.
+* Replaced `RouteVoiceController` and `MapboxVoiceController` with `MultiplexedSpeechSynthesizer`. `MultiplexedSpeechSynthesizer` coordinates multiple cascading speech synthesizers. By default, the controller still tries to speak instructions via the Mapbox Voice API (`MapboxSpeechSynthesizer`) before falling back to VoiceOver (`SystemSpeechSynthesizer`), but you can also provide your own speech synthesizer that conforms to the `SpeechSynthesizing` protocol.
+* Deprecated `NavigationDirectionsCompletionHandler`, `OfflineRoutingError`, `UnpackProgressHandler`, `UnpackCompletionHandler`, `OfflineRouteCompletionHandler`, and `NavigationDirections`. Use `Directions` instead of `NavigationDirections` to calculate a route.
 
 Other changes:
 * The `MGLStyle.navigationDayStyleURL` and `MGLStyle.navigationNightStyleURL` properties contain URLs to the Mapbox Navigation Day and Night v5 styles, both of which show traffic congestion lines on all roads by default. The traffic congestion layer is appropriate for a preview map; to tailor the style to turn-by-turn navigation, set `MGLMapView.showsTraffic` to `false`.
-* Updated `FeedbackType` enum to reflect new top level feedback categories and introduced new `FeedbackSubTypes` to support a more granular feedback mechanism.
+* Added a `FeedbackSubtypeViewController` subclass of  `FeedbackViewController` for optionally soliciting the more detailed  `FeedbackSubType` items from the user. The presentation of the `FeedbackSubtypeViewController` is enabled through the new `detailedFeedbackEnabled` property of  `FeedbackViewController`.
 * Any classes, methods, or properties that were deprecated in v0.40.0 are no longer available. See your project’s build errors for details about replacements.
 
 If you have any questions, please [contact Mapbox’s support team](https://www.mapbox.com/contact/support/).
