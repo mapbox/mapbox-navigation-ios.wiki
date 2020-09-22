@@ -30,16 +30,19 @@ Other changes:
 * Removed the `Lane` class in favor of storing an array of `LaneIndications` directly in the `Intersection.approachLanes property`.
 * Removed the `ComponentRepresentable` protocol, `VisualInstructionComponent` class, and `LaneIndicationComponent` class in favor of a VisualInstruction.Component enumeration that contains a VisualInstruction.Component.TextRepresentation and/or VisualInstruction.Component.ImageRepresentation, depending on the type of component.
 * The `RouteCompletionHandler` and `MatchCompletionHandler` closures’ `error` argument is now a `DirectionsError` instead of an `NSError`. Update callbacks accordingly.
-* Classes such as `Route`, `Match`, and `RouteStep` conform to the Codable protocol. If you had you own implementation - remove it.
+* Classes such as `Route`, `Match`, and `RouteStep` conform to the `Codable` protocol. If you had your own implementation, remove it.
 
 ## Upgrading MapboxNavigation from v0.40.0 to v1.0.0
 
 Symbols renamed or replaced:
+* The `MGLStyle.navigationDayStyleURL` and `MGLStyle.navigationNightStyleURL` properties contain URLs to the Mapbox Navigation Day and Night v5 styles, both of which show traffic congestion lines on all roads by default. The traffic congestion layer is appropriate for a preview map; to tailor the style to turn-by-turn navigation, set `MGLMapView.showsTraffic` to `false`.
+* Replaced the `MGLStyle.navigationPreviewDayStyleURL` and `MGLStyle.navigationGuidanceDayStyleURL` properties with `MGLStyle.navigationDayStyleURL`, and replaced `MGLStyle.navigationPreviewNightStyleURL` and `MGLStyle.navigationGuidanceNightStyleURL` with `MGLStyle.navigationNightStyleURL`.
 * Removed `NavigationMapViewDelegate.navigationMapView(_:routeStyleLayerWithIdentifier:source:)`, `NavigationMapViewDelegate.navigationMapView(_:routeCasingStyleLayerWithIdentifier:source:)` in favor of four new delegate methods to customize the route styling.
 * Removed the `NavigationViewControllerDelegate.navigationViewController(_:imageFor:)` and `NavigationViewControllerDelegate.navigationViewController(_:viewFor:)` methods in favor of `MGLMapViewDelegate.mapView(_:imageFor:)` and `MGLMapViewDelegate.mapView(_:viewFor:)`, respectively.
-* Deprecated `NavigationMapView.showRoutes(_:, legIndex:)` and `NavigationMapView.showWaypoints(_:, legIndex:)` methods. Use `NavigationMapView.show(_:, legIndex:)` and `NavigationMapView.showWaypoints(on:, legIndex:)` instead.
+* Deprecated `NavigationMapView.showRoutes(_:, legIndex:)` and `NavigationMapView.showWaypoints(_:legIndex:)` methods. Use `NavigationMapView.show(_:, legIndex:)` and `NavigationMapView.showWaypoints(on:legIndex:)` instead.
 
 Other changes:
+* The `MGLStyle.navigationDayStyleURL` and `MGLStyle.navigationNightStyleURL` properties contain URLs to the Mapbox Navigation Day and Night v5 styles, both of which show traffic congestion lines on all roads by default. The traffic congestion layer is appropriate for a preview map; to tailor the style to turn-by-turn navigation, set `MGLMapView.showsTraffic` to `false`.
 * Updated `FeedbackType` enum to reflect new top level feedback categories and introduced new `FeedbackSubTypes` to support a more granular feedback mechanism.
 * Any classes, methods, or properties that were deprecated in v0.40.0 are no longer available. See your project’s build errors for details about replacements.
 
