@@ -37,6 +37,11 @@ Other changes:
 
 ## Upgrading MapboxNavigation from v1._x_ to v2.0.0
 
+### Packaging
+
+* MapboxCoreNavigation no longer depends on [MapboxAccounts](https://github.com/mapbox/mapbox-accounts-ios/).
+* MapboxNavigation now depends on [MapboxMaps](https://github.com/mapbox/mapbox-maps-ios/) instead of Mapbox.framework (Mapbox-iOS-SDK pod).
+
 ### Map
 
 Symbols renamed or replaced:
@@ -53,6 +58,11 @@ Symbols renamed or replaced:
 * Renamed the `MBCongestionAttribute` property to `CongestionAttribute`.
 * Renamed `NavigationViewController.mapView` to `NavigationViewController.navigationMapView`.
 * Renamed `NavigationMapView.highlightBuildings(at:in3D:)` to `NavigationMapView.highlightBuildings(at:in3D:completion:)`.
+* Renamed the following waypoint styling delegate methods:
+  * `NavigationMapViewDelegate.navigationMapView(_:waypointCircleLayerWithIdentifier:source:)` to `NavigationMapViewDelegate.navigationMapView(_:waypointCircleLayerWithIdentifier:sourceIdentifier:)`
+  * `NavigationMapViewDelegate.navigationMapView(_:waypointSymbolLayerWithIdentifier:source:)` to `NavigationMapViewDelegate.navigationMapView(_:waypointSymbolLayerWithIdentifier:sourceIdentifier:)`
+  * `NavigationViewControllerDelegate.navigationViewController(_:waypointCircleLayerWithIdentifier:source:)` to `NavigationViewControllerDelegate.navigationViewController(_:waypointCircleLayerWithIdentifier:sourceIdentifier:)`
+  * `NavigationViewControllerDelegate.navigationViewController(_:waypointSymbolLayerWithIdentifier:source:)` to `NavigationViewControllerDelegate.navigationViewController(_:waypointSymbolLayerWithIdentifier:sourceIdentifier:)`
 
 ### Location tracking
 
