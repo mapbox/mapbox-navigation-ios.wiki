@@ -22,6 +22,7 @@ Symbols renamed or replaced:
 ## Upgrading MapboxDirections from v1._x_ to v2.0.0
 
 * The preferred way to set your Mapbox access token is to set the `MBXAccessToken` key in your application’s Info.plist. `MGLMapboxAccessToken` is still supported as a deprecated fallback.
+* The `Incident.impact` property is now an `Incident.Impact` value instead of a string.
 
 ## Upgrading MapboxSpeech from v1._x_ to v2.0.0
 
