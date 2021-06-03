@@ -1,5 +1,7 @@
 Mapbox Navigation SDK for iOS v2.0.0 is a major new version of the SDK. To upgrade, follow [the installation instructions](https://github.com/mapbox/mapbox-navigation-ios/tree/release-v2.0/#installation). Note that the MapboxNavigation framework’s Carthage support has been discontinued in favor of Swift Package Manager.
 
+If you decide to keep using Carthage, you will need to [migrate from framework bundles to XCFrameworks](#Migrating-a-project-from-framework-bundles-to-XCFrameworks).
+
 Starting with version v2.0.0, the Mapbox Navigation SDK is licensed under the Mapbox Terms of Service, a proprietary license. It is no longer available under the permissive ISC License.
 
 Version 2.0.0 includes [numerous important changes](https://docs.mapbox.com/ios/navigation/api/2.0.0-beta.1/#changes-in-version-2-0-0) to the public APIs of the MapboxNavigation and MapboxCoreNavigation frameworks as well as their dependencies. There are several backwards-incompatible changes to be aware of as you upgrade, which are discussed below and divided by framework so that you can upgrade different portions of your application at different times.
@@ -101,3 +103,22 @@ When migrating please ensure you have cleaned up old navigation tiles cache fold
    * Be sure to configure the custom path before starting a free drive or an active guidance session.
 
 If you have any questions, please [contact Mapbox’s support team](https://www.mapbox.com/contact/support/).
+
+## Migrating a project from framework bundles to XCFrameworks
+
+Switching from discrete framework bundles to XCFrameworks requires a few changes to your project:
+
+<details>
+  <summary>Migration steps</summary>
+
+1. Delete your `Carthage/Build` folder to remove any existing framework bundles.
+1. Build new XCFrameworks by running `carthage bootstrap --platform iOS --cache-builds --use-xcframeworks --use-netrc`.
+1. Remove references to the old frameworks in each of your targets:
+    - Delete references to Carthage frameworks from the target's _Frameworks, Libraries, and Embedded Content_ section and/or its _Link Binary with Libraries_ build phase.
+    - Delete references to Carthage frameworks from any _Copy Files_ build phases.
+    - Delete the target's `carthage copy-frameworks` build phase, if present.
+1. Add references to XCFrameworks in each of your targets:
+    - For an application target: In the _General_ settings tab, in the _Frameworks, Libraries, and Embedded Content_ section, drag and drop each XCFramework you use from the [Carthage/Build][] folder on disk.
+    - For a framework target: In the _Build Phases_ tab, in a _Link Binary with Libraries_ phase, drag and drop each XCFramework you use from the [Carthage/Build][] folder on disk.
+
+</details>
