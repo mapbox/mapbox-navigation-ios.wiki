@@ -111,7 +111,7 @@ Switching from discrete framework bundles to XCFrameworks requires a few changes
 <details>
   <summary>Migration steps</summary>
 
-1. Delete your `Carthage/Build` folder to remove any existing framework bundles.
+1. Delete your `Carthage` folder to remove any existing framework bundles.
 1. Build new XCFrameworks by running `carthage bootstrap --platform iOS --cache-builds --use-xcframeworks --use-netrc`.
 1. Remove references to the old frameworks in each of your targets:
     - Delete references to Carthage frameworks from the target's _Frameworks, Libraries, and Embedded Content_ section and/or its _Link Binary with Libraries_ build phase.
