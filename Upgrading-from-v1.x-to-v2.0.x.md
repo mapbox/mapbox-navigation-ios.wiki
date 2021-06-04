@@ -106,13 +106,9 @@ If you have any questions, please [contact Mapbox’s support team](https://www.
 
 ## Migrating a project from framework bundles to XCFrameworks
 
-Switching from discrete framework bundles to XCFrameworks requires a few changes to your project:
-
-<details>
-  <summary>Migration steps</summary>
-
+Switching from discrete framework bundles to XCFrameworks requires a few changes to your project. Follow these migration steps to switch:
 1. Delete your `Carthage` folder to remove any existing framework bundles.
-1. Build new XCFrameworks by running `carthage bootstrap --platform iOS --cache-builds --use-xcframeworks --use-netrc`.
+1. Build new XCFrameworks by running `carthage bootstrap --platform iOS --use-xcframeworks --use-netrc`.
 1. Remove references to the old frameworks in each of your targets:
     - Delete references to Carthage frameworks from the target's _Frameworks, Libraries, and Embedded Content_ section and/or its _Link Binary with Libraries_ build phase.
     - Delete references to Carthage frameworks from any _Copy Files_ build phases.
@@ -120,5 +116,3 @@ Switching from discrete framework bundles to XCFrameworks requires a few changes
 1. Add references to XCFrameworks in each of your targets:
     - For an application target: In the _General_ settings tab, in the _Frameworks, Libraries, and Embedded Content_ section, drag and drop each XCFramework you use from the [Carthage/Build][] folder on disk.
     - For a framework target: In the _Build Phases_ tab, in a _Link Binary with Libraries_ phase, drag and drop each XCFramework you use from the [Carthage/Build][] folder on disk.
-
-</details>
