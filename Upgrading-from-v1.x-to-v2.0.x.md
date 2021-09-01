@@ -6,6 +6,11 @@ Starting with version v2.0.0, the Mapbox Navigation SDK is licensed under the Ma
 
 Version 2.0.0 includes [numerous important changes](https://docs.mapbox.com/ios/navigation/api/2.0.0-beta.1/#changes-in-version-2-0-0) to the public APIs of the MapboxNavigation and MapboxCoreNavigation frameworks as well as their dependencies. There are several backwards-incompatible changes to be aware of as you upgrade, which are discussed below and divided by framework so that you can upgrade different portions of your application at different times.
 
+## Pricing 
+
+* `MBXNavigationBillingMethod` is no longer supported. ([#3147](https://github.com/mapbox/mapbox-navigation-ios/pull/3147))
+* New per trip pricing option. For more information, see the “[Pricing](https://docs.mapbox.com/ios/beta/navigation/guides/pricing/)” guide ([#3147](https://github.com/mapbox/mapbox-navigation-ios/pull/3147))
+
 ## System requirements
 
 * Supported dependency managers:
