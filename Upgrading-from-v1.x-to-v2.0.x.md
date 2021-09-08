@@ -104,8 +104,8 @@ When migrating please ensure you have cleaned up old navigation tiles cache fold
  * Previous versions of Nav SDK used to cache tiles under a default folder `<APP_FOLDER>/Library/Caches/<APP_BUNDLE_ID>/.mapbox`.
  * Old cache is not compatible with a new version of SDK 2.0.
  * It makes sense to delete any folders used previously for caching including a default one.
-   * `Navigator.tilesURL` enables you to specify a path where nav-tiles will be saved and if a custom directory was used, it should be cleared as well. 
-   * Be sure to configure the custom path before starting a free drive or an active guidance session.
+   * `NavigationSettings.shared.tileStoreConfiguration` enables you to specify a path where nav and map tiles will be saved and if a custom directory was used, it should be cleared as well. 
+   * Be sure to configure the custom path before starting a free drive or an active guidance session if you don't want the defaults.
 
 If you have any questions, please [contact Mapbox’s support team](https://www.mapbox.com/contact/support/).
 
