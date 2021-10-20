@@ -144,11 +144,13 @@ Symbols renamed or replaced:
 * Renamed the `FeedbackViewController(eventsManager:)` initializer to `FeedbackViewController(eventsManager:type:)`. You can now customize the view controller to show only the feedback types specific to passive navigation.
 * Renamed the `FeedbackType` enumeration to `ActiveNavigationFeedbackType` and the `EventsManagerDataSource` protocol to `ActiveNavigationEventsManagerDataSource`.
 
-#### Configuring storyboards
+## Other migration steps
+
+### Configuring storyboards
 
 If your storyboard has a segue to `NavigationViewController` in Navigation.storyboard, you have to call the `NavigationViewController.prepareViewLoading(routeResponse:routeIndex:routeOptions:navigationOptions:)` method in your implementation of the `UIViewController.prepare(for:sender:)` method.
 
-#### Tile cache cleanup
+### Tile cache cleanup
 
 When migrating please ensure you have cleaned up old navigation tiles cache folder to reclaim disk space.
  * Navigation SDK 2.0 caches navigation tiles in a default folder under `<APP_FOLDER>/Library/Caches/<APP_BUNDLE_ID>/tiles`.
