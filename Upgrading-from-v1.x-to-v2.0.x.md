@@ -160,9 +160,7 @@ When migrating please ensure you have cleaned up old navigation tiles cache fold
    * `NavigationSettings.shared.tileStoreConfiguration` enables you to specify a path where nav and map tiles will be saved and if a custom directory was used, it should be cleared as well. 
    * Be sure to configure the custom path before starting a free drive or an active guidance session if you don't want the defaults.
 
-If you have any questions, please [contact Mapbox’s support team](https://www.mapbox.com/contact/support/).
-
-## Migrating a project from framework bundles to XCFrameworks
+### Migrating a project from framework bundles to XCFrameworks
 
 Switching from discrete framework bundles to XCFrameworks requires a few changes to your project. Follow these migration steps to switch:
 1. Delete your `Carthage` folder to remove any existing framework bundles.
@@ -174,3 +172,7 @@ Switching from discrete framework bundles to XCFrameworks requires a few changes
 1. Add references to XCFrameworks in each of your targets:
     - For an application target: In the _General_ settings tab, in the _Frameworks, Libraries, and Embedded Content_ section, drag and drop each XCFramework you use from the Carthage/Build folder on disk.
     - For a framework target: In the _Build Phases_ tab, in a _Link Binary with Libraries_ phase, drag and drop each XCFramework you use from the Carthage/Build folder on disk.
+
+## Need help?
+
+If you have any questions, please [contact Mapbox’s support team](https://www.mapbox.com/contact/support/).
