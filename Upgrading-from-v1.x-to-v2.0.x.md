@@ -16,7 +16,7 @@ Version 2.0.0 includes [numerous important changes](https://docs.mapbox.com/ios/
 * Supported dependency managers:
   * Swift Package Manager (new)
   * CocoaPods
-  * Carthage (MapboxCoreNavigation only; MapboxNavigation no longer supported)
+  * Carthage (MapboxCoreNavigation only; MapboxNavigation and mapbox-directions-swift command line tool no longer supported)
 * Minimum Xcode version required to build the SDK: **12.4** (11._x_ no longer supported)
 * Minimum iOS deployment target: **11.0** (10._x_ no longer supported)
 
@@ -30,6 +30,8 @@ GeoJSON is now represented using Turf types throughout Mapbox’s SDKs, includin
 
 * The preferred way to set your Mapbox access token is to set the `MBXAccessToken` key in your application’s Info.plist. `MGLMapboxAccessToken` is still supported as a deprecated fallback.
 * The `Incident.impact` property is now an `Incident.Impact` value instead of a string.
+* `RouteOptions.alleyPriority`, `RouteOptions.walkwayPriority`, and `RouteOptions.speed` are now optional. Set them explicitly if you want to include them in the HTTP request. Renamed `DirectionsOptions.default` to `DirectionsOptions.medium`.
+* Removed the `DirectionsResult.routeIdentifier` property. Use the `RouteResponse.identifier` property in conjunction with an index into the `RouteResponse.routes` array instead.
 
 ## Upgrading MapboxSpeech from v1._x_ to v2.0.0
 
