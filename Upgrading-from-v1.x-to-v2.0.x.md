@@ -50,61 +50,110 @@ Other changes:
 
 Symbols renamed or replaced:
 
-* Removed obsoleted `NavigationMapView.navigationMapDelegate`, which was replaced by `NavigationMapView.delegate`.
-* Renamed `NavigationMapView.navigationMapViewDelegate` to `NavigationMapView.delegate`.
-* Renamed `NavigationMapViewController.mapView` to `NavigationMapViewController.navigationMapView`.
-* Removed `NavigationAnnotation`.
-* `NavigationMapView.updateCourseTracking(location:camera:animated:)` accepts a `CameraOptions` as an argument instead of an `MGLMapCamera`.
-* Removed `NavigationMapView.showsUserLocation`, because `NavigationMapView` no longer inherits from `MGLMapView`. `NavigationMapView.mapView` is now exposed as public property instead.
-* Changed the type of `NavigationViewController.pendingCamera` from `MGLMapCamera` to `CameraOptions`.
-* Renamed the `Constants.MBRouteLineWidthByZoomLevel` variable to `Constants.MBRouteLineWidthByZoomLevel`, which now accepts `Double` for keys and values.
-* Renamed the `MBCurrentLegAttribute` property to `CurrentLegAttribute`.
-* Renamed the `MBCongestionAttribute` property to `CongestionAttribute`.
-* Renamed `NavigationViewController.mapView` to `NavigationViewController.navigationMapView`.
-* Renamed `NavigationMapView.highlightBuildings(at:in3D:)` to `NavigationMapView.highlightBuildings(at:in3D:completion:)`.
-* Renamed the `NavigationMapView.updateRoute(_:)` method to `NavigationMapView.travelAlongRouteLine(to:)`. 
+* Replaced the `NavigationMapView.navigationMapDelegate` and `NavigationMapView.navigationMapViewDelegate` properties with a single `NavigationMapView.delegate` property.
+* Renamed the `NavigationViewController.mapView` property to `NavigationViewController.navigationMapView`.
+* Renamed the `MGLStyle.navigationDayStyleURL` and `MGLStyle.navigationNightStyleURL` properties to `StyleURI.navigationDay` and `StyleURI.navigationNight`, respectively. Removed the `MGLStyle.navigationDayStyleURL(version:)` and `MGLStyle.navigationNightStyleURL(version:)` methods in favor of these renamed properties.
+* Renamed the `NavigationMapView.highlightBuildings(at:in3D:)` method to `NavigationMapView.highlightBuildings(at:in3D:completion:)`.
+
+#### Camera
+
+Symbols renamed or replaced:
+
+* Removed the `CarPlayNavigationViewController.tracksUserCourse` property and the `NavigationMapView.enableFrameByFrameCourseViewTracking(for:)`, `NavigationMapView.updateCourseTracking(location:camera:animated:)`, `NavigationMapView.setOverheadCameraView(from:along:for:)`, and `NavigationMapView.recenterMap()` methods in favor of the `NavigationMapView.navigationCamera` property.
+* Removed the `NavigationMapView.defaultAltitude`, `NavigationMapView.zoomedOutMotorwayAltitude`, `NavigationMapView.longManeuverDistance`, `NavigationMapView.defaultPadding`, `NavigationMapView.courseTrackingDelegate`, and `NavigationViewController.pendingCamera` properties and the `NavigationMapViewDelegate.navigationMapViewUserAnchorPoint(_:)` method in favor of the `NavigationCamera.cameraStateTransition` property.
+* `NavigationMapView.updateCourseTracking(location:camera:animated:)` accepts a `CameraOptions` instance instead of an `MGLMapCamera` object.
+* Changed the `NavigationViewController.pendingCamera` property’s type from `MGLMapCamera` to `CameraOptions`.
+
+#### User location indicator
+
+Symbols renamed or replaced:
+
+* Removed the `NavigationMapView.showsUserLocation` and `NavigationMapView.tracksUserCourse` properties in favor of `NavigationMapView.userLocationStyle`.
+* Removed the `NavigationMapView.userCourseView` property in favor of the associated value when `NavigationMapView.userLocationStyle` is set to `UserLocationStyle.courseView(_:)`.
+* Renamed the `CourseUpdatable.update(location:pitch:direction:animated:tracksUserCourse:)` method to `CourseUpdatable.update(location:pitch:direction:animated:navigationCameraState:)`.
+
+#### Route overlay
+
+Symbols renamed or replaced:
+
+* Removed the `NavigationAnnotation` class.
+* Renamed the `MBRouteLineWidthByZoomLevel` property to `Constants.RouteLineWidthByZoomLevel` and changed its type to `Double` for keys and values.
+* Renamed the `MBCurrentLegAttribute` and `MBCongestionAttribute` constants to `Constants.CurrentLegAttribute` and `Constants.CongestionAttribute`, respectively.
+* Renamed the `NavigationMapView.updateRoute(_:)` method to `NavigationMapView.travelAlongRouteLine(to:)`.
 * Renamed the following waypoint styling delegate methods:
   * `NavigationMapViewDelegate.navigationMapView(_:waypointCircleLayerWithIdentifier:source:)` to `NavigationMapViewDelegate.navigationMapView(_:waypointCircleLayerWithIdentifier:sourceIdentifier:)`
   * `NavigationMapViewDelegate.navigationMapView(_:waypointSymbolLayerWithIdentifier:source:)` to `NavigationMapViewDelegate.navigationMapView(_:waypointSymbolLayerWithIdentifier:sourceIdentifier:)`
   * `NavigationViewControllerDelegate.navigationViewController(_:waypointCircleLayerWithIdentifier:source:)` to `NavigationViewControllerDelegate.navigationViewController(_:waypointCircleLayerWithIdentifier:sourceIdentifier:)`
   * `NavigationViewControllerDelegate.navigationViewController(_:waypointSymbolLayerWithIdentifier:source:)` to `NavigationViewControllerDelegate.navigationViewController(_:waypointSymbolLayerWithIdentifier:sourceIdentifier:)`
 
+### Banners and guidance instructions
+
+Symbols renamed or replaced:
+
+* Removed the `InstructionsBannerViewDelegate.didDragInstructionsBanner(_:)` method.
+* Removed the `StatusView.delegate` and `StatusView.canChangeValue` properties and the `StatusViewDelegate` and `DeprecatedStatusViewDelegate` protocols.
+* Removed the `BottomBannerViewController(delegate:)` initializer.
+
 ### Location tracking
 
 Symbols renamed or replaced:
 
+* Renamed the `RouterDataSource.locationProvider` and `EventsManagerDataSource.locationProvider` properties to `RouterDataSource.locationManagerType` and `ActiveNavigationEventsManagerDataSource.locationManagerType`, respectively.
+* Renamed the `Router.advanceLegIndex()` method to `Router.advanceLegIndex(completionHandler:)` and the `PassiveLocationDataSource.updateLocation(_:)` method to `PassiveLocationManager.updateLocation(_:completionHandler:)`. These methods are now asynchronous, and their completion handlers indicate whether the operation succeeded.
+* Removed the `RouteLegProgress.upComingStep` property.
+* Removed the `NavigationViewController.indexedRoute`, `NavigationService.indexedRoute`, and `Router.indexedRoute` properties in favor of `NavigationViewController.indexedRouteResponse`, `NavigationService.indexedRouteResponse`, and `Router.indexedRouteResponse`, respectively. These properties are no longer writable; use the `Router.updateRoute(with:routeOptions:completion:)` method to manually reroute the user.
+* Removed the `RouteProgress.indexedRoute` property.
+* The `NavigationService.router` and `MapboxNavigationService.router` properties are no longer unsafe-unowned.
+* Renamed the `Router.updateRoute(with:routeOptions:)` method to `Router.updateRoute(with:routeOptions:completion:)`. The method is now asynchronous, with a new completion handler that is called when the update has completed.
+* `RouteOptions` no longer conforms to `NSCopying`. Use `JSONEncoder` and `JSONDecoder` to get a copy of the `RouteOptions` object round-tripped through JSON.
+* Renamed `RouteOptions.without(waypoint:)` to `RouteOptions.without(_:)`.
+* Removed `Bundle.ensureSuggestedTileURLExists()`, `Bundle.suggestedTileURL` and `Bundle.suggestedTileURL(version:)`.
+* Removed the `Alert` enumeration and the `RouteAlert.alert`, `RouteAlert.distance`, `RouteAlert.length`, `RouteAlert.beginCoordinate`, `RouteAlert.endCoordinate`, `RouteAlert.beginSegmentIndex`, and `RouteAlert.endSegmentIndex` properties in favor of a consolidated `RouteAlerts.roadObject` property.
+
+#### Passive navigation
+
+Symbols renamed or replaced:
+
 * Renamed `PassiveLocationManager` to `PassiveLocationProvider` and `PassiveLocationDataSource` to `PassiveLocationManager` for consistency with `NavigationLocationProvider` and `NavigationLocationManager`.
-* `PassiveLocationProvider` now conforms to `LocationProvider` protocol instead of `MGLLocationManager`.
-* Changed the type of the `PassiveLocationProvider.delegate` property from `MGLLocationManagerDelegate` to `LocationProviderDelegate`.
-* Replaced the `PassiveLocationProvider.accuracyAuthorization()` method with the `PassiveLocationProvider.accuracyAuthorization` property, which now returns `CLAccuracyAuthorization` instead of `MBNavigationAccuracyAuthorization`.
-* Renamed `PassiveLocationManager.startUpdatingLocation(completionHandler:)` to `PassiveLocationManager.startUpdatingLocation()`. This method now runs synchronously like `CLLocationManager.startUpdatingLocation()`.
-* Renamed `RouterDataSource.locationProvider` and `ActiveNavigationEventsManagerDataSource.locationProvider` properties to `RouterDataSource.locationManagerType` and `ActiveNavigationEventsManagerDataSource.locationManagerType` respectively.
+* `PassiveLocationProvider` now conforms to the `LocationProvider` protocol instead of `MGLLocationManager`.
+* The `PassiveLocationProvider.delegate` property is now of type `LocationProviderDelegate` instead of `MGLLocationManagerDelegate`.
+* Replaced `PassiveLocationManager.accuracyAuthorization()` was replaced with the `PassiveLocationProvider.accuracyAuthorization` property, which now returns `CLAccuracyAuthorization` instead of `MBNavigationAccuracyAuthorization`.
+* Renamed `PassiveLocationManager.startUpdatingLocation(completionHandler:)` to `PassiveLocationProvider.startUpdatingLocation()`. This method now runs synchronously like `CLLocationManager.startUpdatingLocation()`.
 
 ### CarPlay
 
 Symbols renamed or replaced:
 
-* Removed the deprecated `CarPlayNavigationDelegate.carPlayNavigationViewControllerDidArrive(_:)` method.
-* Renamed `CarPlayManager.mapView` to `CarPlayManager.navigationMapView`.
-* Removed the deprecated `CarPlayManager.overviewButton` property.
-* Removed the unused `CarPlayNavigationViewController.drivingSide` property.
-* Renamed `CarPlayNavigationDelegate` to `CarPlayNavigationViewControllerDelegate` and `CarPlayNavigationViewController.carPlayNavigationDelegate` to `CarPlayNavigationViewController.delegate`.
-* Moved `CarPlaySearchController.searchTemplate(_:updatedSearchText:completionHandler:)`, `CarPlaySearchController.searchTemplate(_:searchTemplate:selectedResult:completionHandler:)` methods to `CarPlaySearchControllerDelegate` protocol; Renamed `resultsOrNoResults(_:limit:)` to `searchResults(with:limit:)`.
-* Moved `GeocodedPlacemark` extension from `CarPlaySearchController` to the application level. Removed `GeocodedPlacemark.listItem()`.
-* `CarPlayManagerDelegate.carplayManagerShouldDisableIdleTimer(_:)` was renamed to `CarPlayManagerDelegate.carPlayManagerShouldDisableIdleTimer(_:)`.
+* Removed the `CarPlayNavigationDelegate.carPlayNavigationViewControllerDidArrive(_:)` method.
+* Renamed the `CarPlayManager.mapView` property to `CarPlayManager.navigationMapView`.
+* Removed the `CarPlayManager.overviewButton` property.
+* Removed the `CarPlayNavigationViewController.drivingSide` property.
+* Renamed the `CarPlayNavigationDelegate` protocol to `CarPlayNavigationViewControllerDelegate` and the `CarPlayNavigationViewController.carPlayNavigationDelegate` property to `CarPlayNavigationViewController.delegate`.
+* The `CarPlayNavigationViewController.styleManager` and `CarPlayMapViewController.styleManager` properties are now read-only.
+* Moved the `CarPlaySearchController.searchTemplate(_:updatedSearchText:completionHandler:)`, `CarPlaySearchController.searchTemplate(_:searchTemplate:selectedResult:completionHandler:)` methods to the `CarPlaySearchControllerDelegate` protocol. Renamed the `CarPlaySearchControllerDelegate.resultsOrNoResults(_:limit:)` method to `CarPlaySearchControllerDelegate.searchResults(with:limit:)`.
+* Renamed the `CarPlayManagerDelegate.carPlayManager(_:navigationServiceAlong:routeIndex:routeOptions:desiredSimulationMode:)` method to `CarPlayManagerDelegate.carPlayManager(_:navigationServiceFor:routeIndex:routeOptions:desiredSimulationMode:)`. It now returns an optional `NavigationService`; if it is `nil`, a `MapboxNavigationService` will be used by default.
+* Renamed the `CarPlayManagerDelegate.carplayManagerShouldDisableIdleTimer(_:)` method to `CarPlayManagerDelegate.carPlayManagerShouldDisableIdleTimer(_:)`.
+
+### User feedback
+
+Symbols renamed or replaced:
+
+* The `ActiveNavigationEventsManagerDataSource.router`, `NavigationService.eventsManager`, and `MapboxNavigationService.eventsManager` properties are no longer unsafe-unowned.
+* Removed the `EventsManager` type alias.
+* Renamed the `FeedbackViewController(eventsManager:)` initializer to `FeedbackViewController(eventsManager:type:)`. You can now customize the view controller to show only the feedback types specific to passive navigation.
+* Renamed the `FeedbackType` enumeration to `ActiveNavigationFeedbackType` and the `EventsManagerDataSource` protocol to `ActiveNavigationEventsManagerDataSource`.
 
 ### Other changes
 
 Symbols renamed or replaced:
 
-* Removed the deprecated `InstructionsBannerViewDelegate.didDragInstructionsBanner(_:)` method.
-* Removed the unused `NavigationViewController.origin` property.
-* `NavigationViewController.indexedRoute`, `NavigationService.indexedRoute` and `Router.indexedRoute` properties are readonly now. Use dedicated `Router.updateRoute(with:routeOptions:)` method to update the route.
-* Removed the `NavigationViewController.indexedRoute`, `NavigationService.indexedRoute`, `Router.indexedRoute` properties in favor of `NavigationViewController.indexedRouteResponse`, `NavigationService.indexedRouteResponse`, and `Router.indexedRouteResponse`. Removed the `RouteProgress.indexedRoute` property. Added `NavigationViewController.prepareViewLoading(routeResponse:, routeIndex:, routeOptions:, navigationOptions:)` method to setup it for `UIStoryboard`.
-* Renamed `RouteOptions.without(waypoint:)` to `RouteOptions.without(_:)`.
-* Renamed `FeedbackType` to `ActiveNavigationFeedbackType` and `EventsManagerDataSource` to `ActiveNavigationEventsManagerDataSource`.
+* Removed the `NavigationViewController.origin` property.
 
-Tiles cache cleanup:
+#### Configuring storyboards
+
+If your storyboard has a segue to `NavigationViewController` in Navigation.storyboard, you have to call the `NavigationViewController.prepareViewLoading(routeResponse:routeIndex:routeOptions:navigationOptions:)` method in your implementation of the `UIViewController.prepare(for:sender:)` method.
+
+#### Tile cache cleanup
 
 When migrating please ensure you have cleaned up old navigation tiles cache folder to reclaim disk space.
  * Navigation SDK 2.0 caches navigation tiles in a default folder under `<APP_FOLDER>/Library/Caches/<APP_BUNDLE_ID>/tiles`.
