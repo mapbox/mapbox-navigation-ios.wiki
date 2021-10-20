@@ -175,5 +175,5 @@ Switching from discrete framework bundles to XCFrameworks requires a few changes
     - Delete references to Carthage frameworks from any _Copy Files_ build phases.
     - Delete the target's `carthage copy-frameworks` build phase, if present.
 1. Add references to XCFrameworks in each of your targets:
-    - For an application target: In the _General_ settings tab, in the _Frameworks, Libraries, and Embedded Content_ section, drag and drop each XCFramework you use from the [Carthage/Build][] folder on disk.
-    - For a framework target: In the _Build Phases_ tab, in a _Link Binary with Libraries_ phase, drag and drop each XCFramework you use from the [Carthage/Build][] folder on disk.
+    - For an application target: In the _General_ settings tab, in the _Frameworks, Libraries, and Embedded Content_ section, drag and drop each XCFramework you use from the Carthage/Build folder on disk.
+    - For a framework target: In the _Build Phases_ tab, in a _Link Binary with Libraries_ phase, drag and drop each XCFramework you use from the Carthage/Build folder on disk.
