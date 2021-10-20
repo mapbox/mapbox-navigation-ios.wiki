@@ -85,6 +85,7 @@ Symbols renamed or replaced:
   * `NavigationMapViewDelegate.navigationMapView(_:waypointSymbolLayerWithIdentifier:source:)` to `NavigationMapViewDelegate.navigationMapView(_:waypointSymbolLayerWithIdentifier:sourceIdentifier:)`
   * `NavigationViewControllerDelegate.navigationViewController(_:waypointCircleLayerWithIdentifier:source:)` to `NavigationViewControllerDelegate.navigationViewController(_:waypointCircleLayerWithIdentifier:sourceIdentifier:)`
   * `NavigationViewControllerDelegate.navigationViewController(_:waypointSymbolLayerWithIdentifier:source:)` to `NavigationViewControllerDelegate.navigationViewController(_:waypointSymbolLayerWithIdentifier:sourceIdentifier:)`
+* Removed the `NavigationViewController.origin` property.
 
 ### Banners and guidance instructions
 
@@ -142,12 +143,6 @@ Symbols renamed or replaced:
 * Removed the `EventsManager` type alias.
 * Renamed the `FeedbackViewController(eventsManager:)` initializer to `FeedbackViewController(eventsManager:type:)`. You can now customize the view controller to show only the feedback types specific to passive navigation.
 * Renamed the `FeedbackType` enumeration to `ActiveNavigationFeedbackType` and the `EventsManagerDataSource` protocol to `ActiveNavigationEventsManagerDataSource`.
-
-### Other changes
-
-Symbols renamed or replaced:
-
-* Removed the `NavigationViewController.origin` property.
 
 #### Configuring storyboards
 
