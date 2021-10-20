@@ -4,7 +4,7 @@ If you decide to keep using Carthage, you will need to [migrate from framework b
 
 Starting with version v2.0.0, the Mapbox Navigation SDK is licensed under the Mapbox Terms of Service, a proprietary license. It is no longer available under the permissive ISC License.
 
-Version 2.0.0 includes [numerous important changes](https://docs.mapbox.com/ios/navigation/api/2.0.0-rc.1/#changes-in-version-2-0-0) to the public APIs of the MapboxNavigation and MapboxCoreNavigation frameworks as well as their dependencies. There are several backwards-incompatible changes to be aware of as you upgrade, which are discussed below and divided by framework so that you can upgrade different portions of your application at different times.
+Version 2.0.0 includes [numerous important changes](https://docs.mapbox.com/ios/navigation/api/2.0.0-rc.6/#changes-in-version-2-0-0) to the public APIs of the MapboxNavigation and MapboxCoreNavigation frameworks as well as their dependencies. There are several backwards-incompatible changes to be aware of as you upgrade, which are discussed below and divided by framework so that you can upgrade different portions of your application at different times.
 
 ## Pricing 
 
@@ -22,9 +22,9 @@ Version 2.0.0 includes [numerous important changes](https://docs.mapbox.com/ios/
 
 ## Upgrading Turf from v1._x_ to v2.0.0
 
-Symbols renamed or replaced:
+Turf v2 revamps the GeoJSON types to better conform to the GeoJSON specification. Please consult the [Turf v2.0.0 release notes](https://github.com/mapbox/turf-swift/releases/tag/v2.0.0), which details changes to the type system and examples for upgrading.
 
-* Renamed `BoundingBox(_:_:)` to `BoundingBox(southWest:northEast:)`.
+GeoJSON is now represented using Turf types throughout Mapbox’s SDKs, including in the map SDK’s public API, so it is no longer necessary to convert between Turf GeoJSON types and the map SDK’s shape types.
 
 ## Upgrading MapboxDirections from v1._x_ to v2.0.0
 
